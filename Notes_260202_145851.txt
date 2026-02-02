@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JARVIS - Mobile Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="icons/icon-192x192.png">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>J.A.R.V.I.S.</h1>
+                <span class="subtitle">Just A Rather Very Intelligent System</span>
+            </div>
+            <div class="status-indicator">
+                <span id="status" class="status offline">Offline</span>
+                <div id="status-light" class="status-light"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Visual Response Area -->
+            <div class="visual-response">
+                <div class="pulse-ring"></div>
+                <div class="assistant-icon" id="assistant-icon">
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <div class="wave-container" id="wave-container">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+
+            <!-- Conversation Display -->
+            <div class="conversation-container">
+                <div id="conversation" class="conversation">
+                    <div class="message jarvis">
+                        <div class="avatar">J</div>
+                        <div class="bubble">
+                            <p>Hello, I'm JARVIS. How can I assist you today?</p>
+                            <span class="time">Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Examples -->
+            <div class="examples">
+                <h3><i class="fas fa-lightbulb"></i> Try saying:</h3>
+                <div class="example-chips">
+                    <span class="chip">"What's the time?"</span>
+                    <span class="chip">"What's the weather?"</span>
+                    <span class="chip">"Tell me a joke"</span>
+                    <span class="chip">"Set a reminder"</span>
+                    <span class="chip">"Open calculator"</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Controls Footer -->
+        <footer class="controls">
+            <div class="voice-controls">
+                <button id="voice-btn" class="voice-btn">
+                    <i class="fas fa-microphone"></i>
+                    <span class="btn-text">Tap & Speak</span>
+                </button>
+                
+                <div class="secondary-controls">
+                    <button id="clear-btn" class="icon-btn" title="Clear conversation">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="settings-btn" class="icon-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button id="help-btn" class="icon-btn" title="Help">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <input type="text" id="text-input" placeholder="Type your command here...">
+                <button id="send-btn" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Settings</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting">
+                    <label for="voice-select">Voice:</label>
+                    <select id="voice-select"></select>
+                </div>
+                <div class="setting">
+                    <label for="rate">Speech Rate:</label>
+                    <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+                    <span id="rate-value">1.0</span>
+                </div>
+                <div class="setting">
+                    <label for="pitch">Pitch:</label>
+                    <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                    <span id="pitch-value">1.0</span>
+                </div>
+                <div class="setting">
+                    <label>
+                        <input type="checkbox" id="auto-speak" checked>
+                        Auto-speak responses
+                    </label>
+                </div>
+                <div class="setting">
+                    <button id="install-btn" class="install-btn">
+                        <i class="fas fa-download"></i> Install App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> Help & Commands</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Available Commands:</h3>
+                <ul>
+                    <li><strong>Time/Date:</strong> "What time is it?", "What's today's date?"</li>
+                    <li><strong>Weather:</strong> "What's the weather like?", "Is it going to rain?"</li>
+                    <li><strong>Math:</strong> "Calculate 15 + 27", "What is 100 divided by 4?"</li>
+                    <li><strong>Reminders:</strong> "Remind me to call mom", "Set a timer for 5 minutes"</li>
+                    <li><strong>Entertainment:</strong> "Tell me a joke", "Sing a song"</li>
+                    <li><strong>Information:</strong> "Who is Tony Stark?", "Search for AI"</li>
+                </ul>
+                <h3>Tips:</h3>
+                <ul>
+                    <li>Speak clearly and at a normal pace</li>
+                    <li>Allow microphone permissions when prompted</li>
+                    <li>Install as PWA for better experience</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
